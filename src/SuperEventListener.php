@@ -7,7 +7,7 @@ use App\EventDispatcher\EventListenerInterface;
 
 class SuperEventListener implements EventListenerInterface
 {
-    #[EventListener(eventName: 'bar')]
+    #[EventListener(eventName: 'bar', priority: 100)]
     public function handle(object $event): void
     {
         $event->super = '963';

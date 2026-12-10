@@ -9,9 +9,9 @@ class EventDispatcher
 {
     private array $listeners = [];
 
-    public function addListener(string $eventName, EventListenerInterface|callable $listener): void
+    public function addListener(string $eventName, EventListenerInterface|callable $listener, int $priority = 0): void
     {
-        $this->listeners[$eventName][] = $listener;
+        $this->listeners[$eventName][$priority][] = $listener;
     }
 
     public function dispatch(object $event, ?string $eventName = null): object
@@ -23,14 +23,18 @@ class EventDispatcher
             throw new \InvalidArgumentException(sprintf('There is no listener for the event "%s".', $eventName));
         }
 
-        foreach ($this->listeners[$eventName] as $listener) {
-            if ($listener instanceof EventListenerInterface) {
-                $listener->handle($event);
-            } else {
-                $listener($event);
-            }
+        krsort($this->listeners[$eventName]);
 
-//            $listener instanceof EventListenerInterface ? $listener->handle($event) : $listener($event);
+        foreach ($this->listeners[$eventName] as $listeners) {
+            foreach ($listeners as $listener) {
+                if ($listener instanceof EventListenerInterface) {
+                    $listener->handle($event);
+                } else {
+                    $listener($event);
+                }
+
+//                $listener instanceof EventListenerInterface ? $listener->handle($event) : $listener($event);
+            }
         }
 
         return $event;
@@ -59,7 +63,7 @@ class EventDispatcher
                 // new EventListener('bar')
                 $instance = $attr->newInstance();
 
-                $this->addListener($instance->eventName, [$listener, $method->getName()]);
+                $this->addListener($instance->eventName, [$listener, $method->getName()], $instance->priority);
             }
         }
     }

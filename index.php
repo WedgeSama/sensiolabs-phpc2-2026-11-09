@@ -14,14 +14,14 @@ $func = function (object $event): void {
 $dispatcher->addListener('foo', $func);
 
 $dispatcher->addListener('bar', function (object $event): void {
-    $event->bar = 777;
-});
+    $event->super = 777;
+}, 10);
 
 //$dispatcher->addListener('bar', new SuperEventListener());
 
 $dispatcher->addListenersFrom(new SuperEventListener());
 
-$event = $dispatcher->dispatch(new class {}, 'bar');
-$event = $dispatcher->dispatch(new class {}, 'support');
+$event = $dispatcher->dispatch(new class{}, 'bar');
+//$event = $dispatcher->dispatch(new class {}, 'support');
 
 var_dump($event);
