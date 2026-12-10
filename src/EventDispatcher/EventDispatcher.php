@@ -59,8 +59,7 @@ class EventDispatcher
                 // new EventListener('bar')
                 $instance = $attr->newInstance();
 
-//                $this->addListener($instance->eventName, [$listener, $method->getName()]);
-                $this->addListener($instance->eventName, $method->getClosure($listener));
+                $this->addListener($instance->eventName, [$listener, $method->getName()]);
             }
         }
     }

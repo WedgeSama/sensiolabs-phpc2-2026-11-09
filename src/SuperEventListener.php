@@ -14,5 +14,8 @@ class SuperEventListener implements EventListenerInterface
     }
 
     #[EventListener(eventName: 'support')]
-    public function supports(object $event): void {}
+    public function supports(object $event): void
+    {
+        $event->support = '741';
+    }
 }

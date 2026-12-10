@@ -22,5 +22,6 @@ $dispatcher->addListener('bar', function (object $event): void {
 $dispatcher->addListenersFrom(new SuperEventListener());
 
 $event = $dispatcher->dispatch(new class {}, 'bar');
+$event = $dispatcher->dispatch(new class {}, 'support');
 
 var_dump($event);
