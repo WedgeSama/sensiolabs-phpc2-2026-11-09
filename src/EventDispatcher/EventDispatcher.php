@@ -5,7 +5,7 @@ namespace App\EventDispatcher;
 use App\EventDispatcher\Attribute\EventListener;
 use ReflectionClass;
 
-class EventDispatcher
+final class EventDispatcher implements EventDispatcherInterface
 {
     private array $listeners = [];
 
