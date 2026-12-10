@@ -1,6 +1,6 @@
 <?php
 
-use App\EventDispatcher;
+use App\EventDispatcher\EventDispatcher;
 use App\SuperEventListener;
 
 require_once __DIR__ . '/vendor/autoload.php';
@@ -17,7 +17,9 @@ $dispatcher->addListener('bar', function (object $event): void {
     $event->bar = 777;
 });
 
-$dispatcher->addListener('bar', new SuperEventListener());
+//$dispatcher->addListener('bar', new SuperEventListener());
+
+$dispatcher->addListenersFrom(new SuperEventListener());
 
 $event = $dispatcher->dispatch(new class {}, 'bar');
 
