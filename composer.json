@@ -1,0 +1,12 @@
+{
+    "name": "sensiolabs/phpc2-exercices",
+    "description": "Some exercices",
+    "type": "project",
+    "license": "MIT",
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/"
+        }
+    },
+    "require": {}
+}
