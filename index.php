@@ -1,5 +1,6 @@
 <?php
 
+use App\EventDispatcher\Event;
 use App\EventDispatcher\EventDispatcher;
 use App\SuperEventListener;
 
@@ -21,7 +22,7 @@ $dispatcher->addListener('bar', function (object $event): void {
 
 $dispatcher->addListenersFrom(new SuperEventListener());
 
-$event = $dispatcher->dispatch(new class{}, 'bar');
+$event = $dispatcher->dispatch(new Event(), 'bar');
 //$event = $dispatcher->dispatch(new class {}, 'support');
 
 var_dump($event);

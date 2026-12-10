@@ -27,6 +27,10 @@ class EventDispatcher
 
         foreach ($this->listeners[$eventName] as $listeners) {
             foreach ($listeners as $listener) {
+                if ($event instanceof Event && $event->isPropagationStopped()) {
+                    break 2;
+                }
+
                 if ($listener instanceof EventListenerInterface) {
                     $listener->handle($event);
                 } else {

@@ -3,6 +3,7 @@
 namespace App;
 
 use App\EventDispatcher\Attribute\EventListener;
+use App\EventDispatcher\Event;
 use App\EventDispatcher\EventListenerInterface;
 
 class SuperEventListener implements EventListenerInterface
@@ -11,6 +12,10 @@ class SuperEventListener implements EventListenerInterface
     public function handle(object $event): void
     {
         $event->super = '963';
+
+        if ($event instanceof Event) {
+            $event->stopPropagation();
+        }
     }
 
     #[EventListener(eventName: 'support')]
