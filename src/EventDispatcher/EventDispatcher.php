@@ -19,7 +19,11 @@ class EventDispatcher
 //        $eventName = $eventName ?? $event::class;
         $eventName ??= $event::class;
 
-        foreach ($this->listeners[$eventName] ?? [] as $listener) {
+        if (empty($this->listeners[$eventName] ?? [])) {
+            throw new \InvalidArgumentException(sprintf('There is no listener for the event "%s".', $eventName));
+        }
+
+        foreach ($this->listeners[$eventName] as $listener) {
             if ($listener instanceof EventListenerInterface) {
                 $listener->handle($event);
             } else {
@@ -44,7 +48,11 @@ class EventDispatcher
             }
 
             if (!$method->isPublic()) {
-                continue;
+                throw new \LogicException(sprintf(
+                    'The listener\'s method "%s::%s" is not public.',
+                    $listener::class,
+                    $method->getName(),
+                ));
             }
 
             foreach ($attrs as $attr) {
