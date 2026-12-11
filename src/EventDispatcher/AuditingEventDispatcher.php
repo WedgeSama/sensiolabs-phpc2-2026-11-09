@@ -18,6 +18,7 @@ final class AuditingEventDispatcher implements EventDispatcherInterface
 
     public function addListener(string $eventName, callable|EventListenerInterface $listener, int $priority = 0): void
     {
+        $this->countListeners[$eventName] ??= 0;
         $this->countListeners[$eventName]++;
         $this->eventDispatcher->addListener($eventName, $listener, $priority);
     }
@@ -27,7 +28,7 @@ final class AuditingEventDispatcher implements EventDispatcherInterface
         $this->logger->log(sprintf(
             'Event "%s" called, it has %d listener(s).',
             $eventName,
-            $this->countListeners[$eventName],
+            $this->countListeners[$eventName] ?? 0,
         ));
 
         return $this->eventDispatcher->dispatch($event, $eventName);
