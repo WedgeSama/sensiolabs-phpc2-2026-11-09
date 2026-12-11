@@ -3,13 +3,20 @@
 namespace App\EventDispatcher;
 
 use App\EventDispatcher\Attribute\EventListener;
+use App\EventDispatcher\ListenerResolver\InstantiatingResolver;
+use App\EventDispatcher\ListenerResolver\ListenerResolverInterface;
 use ReflectionClass;
 
 final class EventDispatcher implements EventDispatcherInterface
 {
     private array $listeners = [];
 
-    public function addListener(string $eventName, EventListenerInterface|callable $listener, int $priority = 0): void
+    public function __construct(
+        private readonly ListenerResolverInterface $resolver = new InstantiatingResolver(),
+    ) {
+    }
+
+    public function addListener(string $eventName, EventListenerInterface|callable|string $listener, int $priority = 0): void
     {
         $this->listeners[$eventName][$priority][] = $listener;
     }
@@ -29,6 +36,10 @@ final class EventDispatcher implements EventDispatcherInterface
             foreach ($listeners as $listener) {
                 if ($event instanceof Event && $event->isPropagationStopped()) {
                     break 2;
+                }
+
+                if (is_string($listener)) {
+                    $listener = $this->resolver->resolve($listener);
                 }
 
                 if ($listener instanceof EventListenerInterface) {

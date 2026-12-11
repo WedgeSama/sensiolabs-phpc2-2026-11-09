@@ -6,7 +6,7 @@ namespace App\EventDispatcher;
 
 interface EventDispatcherInterface
 {
-    public function addListener(string $eventName, EventListenerInterface|callable $listener, int $priority = 0): void;
+    public function addListener(string $eventName, EventListenerInterface|callable|string $listener, int $priority = 0): void;
 
     public function dispatch(object $event, ?string $eventName = null): object;
 

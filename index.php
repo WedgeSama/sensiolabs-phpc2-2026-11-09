@@ -3,6 +3,7 @@
 use App\EventDispatcher\Event;
 use App\EventDispatcher\AuditingEventDispatcher;
 use App\EventDispatcher\EventDispatcher;
+use App\LazyResolvedExampleListener;
 use App\Logger\EchoLogger;
 use App\Logger\FileLogger;
 use App\SuperEventListener;
@@ -31,3 +32,6 @@ $event = $dispatcher->dispatch(new Event(), 'bar');
 $event = $dispatcher->dispatch(new Event(), 'support');
 
 var_dump($event);
+
+$dispatcher->addListener('lazy', LazyResolvedExampleListener::class);
+$event = $dispatcher->dispatch(new Event(), 'lazy');
