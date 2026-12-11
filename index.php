@@ -31,7 +31,7 @@ $dispatcher->addListenersFrom(new SuperEventListener());
 $event = $dispatcher->dispatch(new Event(), 'bar');
 $event = $dispatcher->dispatch(new Event(), 'support');
 
-var_dump($event);
+dump($event);
 
 $dispatcher->addListener('lazy', LazyResolvedExampleListener::class);
 $event = $dispatcher->dispatch(new Event(), 'lazy');
