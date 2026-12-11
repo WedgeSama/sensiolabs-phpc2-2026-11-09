@@ -28,6 +28,6 @@ $dispatcher->addListener('bar', new SuperEventListener());
 $dispatcher->addListenersFrom(new SuperEventListener());
 
 $event = $dispatcher->dispatch(new Event(), 'bar');
-$event = $dispatcher->dispatch(new class {}, 'support');
+$event = $dispatcher->dispatch(new Event(), 'support');
 
 var_dump($event);
